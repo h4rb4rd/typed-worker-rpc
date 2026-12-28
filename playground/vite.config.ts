@@ -9,6 +9,11 @@ export default defineConfig({
   base: '/typed-worker-rpc/',
   plugins: [react()],
   resolve: {
+    // Алиас на ../src вытаскивает исходники библиотеки вне корня playground —
+    // без dedupe 'react' для них резолвится из node_modules КОРНЕВОГО репо,
+    // и в прод-бандл попадают две копии React (у второй dispatcher всегда null:
+    // «Cannot read properties of null (reading 'useRef')» на GitHub Pages).
+    dedupe: ['react', 'react-dom'],
     alias: [
       {
         find: /^typed-worker-rpc\/core$/,
