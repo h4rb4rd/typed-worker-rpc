@@ -8,14 +8,14 @@ const swRouter = {
 
 export type SwApi = typeof swRouter;
 
-// Внутри Service Worker endpoint по умолчанию — сам ServiceWorkerGlobalScope:
-// exposeWorker отвечает каждому клиенту через event.source.postMessage.
+// Inside a Service Worker the default endpoint is the ServiceWorkerGlobalScope
+// itself: exposeWorker answers every client via event.source.postMessage.
 exposeWorker(swRouter);
 
 /**
- * Активация: забираем контроль над уже открытыми вкладками, чтобы
- * navigator.serviceWorker.controller появился без перезагрузки страницы.
- * (Минимальные структурные типы — lib.webworker не подключён.)
+ * Activation: claim already-open tabs so that navigator.serviceWorker.controller
+ * appears on the current page without a reload. (Minimal structural types —
+ * lib.webworker is not enabled.)
  */
 interface SwGlobal {
   addEventListener(

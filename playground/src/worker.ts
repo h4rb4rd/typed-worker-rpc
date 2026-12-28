@@ -8,8 +8,8 @@ export interface StreamResult {
 
 export const router = {
   /**
-   * Имитация тяжёлой локальной генерации: по шагу каждые 100 мс с проверкой
-   * AbortSignal — отмена из клиента мгновенно останавливает цикл.
+   * Simulated heavy generation: one step every 100 ms with an AbortSignal
+   * check — a client cancel stops the loop immediately.
    */
   async streamTokens(prompt: string, steps: number, ctx: RpcContext): Promise<StreamResult> {
     const started = performance.now();
@@ -26,7 +26,7 @@ export const router = {
     return { text: text.trim(), elapsedMs: Math.round(performance.now() - started) };
   },
 
-  /** Zero-copy в обе стороны: буфер приходит переданным и возвращается переданным. */
+  /** Zero-copy both ways: the buffer arrives transferred and returns transferred. */
   processBuffer(buffer: ArrayBuffer): ArrayBuffer {
     const floats = new Float32Array(buffer);
     for (let index = 0; index < floats.length; index += 1) {
@@ -36,7 +36,7 @@ export const router = {
     return buffer;
   },
 
-  /** Проброс ошибки: имя, сообщение и стек должны доехать до клиента. */
+  /** Error propagation: name, message and stack must reach the client. */
   throwError(): never {
     throw new RangeError('Simulated worker failure');
   },
@@ -44,5 +44,5 @@ export const router = {
 
 export type WorkerApi = typeof router;
 
-// endpoint по умолчанию — globalThis, т.е. DedicatedWorkerGlobalScope внутри Worker.
+// The default endpoint is globalThis, i.e. DedicatedWorkerGlobalScope inside the Worker.
 exposeWorker(router);
