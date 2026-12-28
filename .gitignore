@@ -1,0 +1,8 @@
+node_modules/
+dist/
+*.log
+
+# playground (изолированное демо-приложение)
+playground/node_modules/
+playground/dist/
+playground/public/sw.js
